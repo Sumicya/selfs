@@ -48,7 +48,7 @@
 四问出处：`felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/`。
 
 ## 附录 B 工作流字段
-`name` 跟文件名同且唯一；开头注释写触发和产出；顶层 `env` 有 `SEGMENTS: '5'` 和 `CLEANUP_APPLY: 'true'`；并发组 `<仓>-<用途>`、`cancel-in-progress: false`；清理 job：`if: always()`、同组、调 `tools/cleanup.py`；job/step 的 `name` 用中文；产物三件套：`retention-days`／`if-no-files-found: error`／`overwrite: true`。
+`name` 跟文件名同且唯一；开头注释写触发和产出；顶层 `env` 有 `SEGMENTS: '5'` 和 `CLEANUP_APPLY: 'true'`；并发组 `<仓>-<用途>`、`cancel-in-progress: false`；清理 job：`if: always()`、同组、调 `tools/cleanup.py`；每个 job、每个 step 必须有中文 `name`，禁止无 `name` 的 `uses`／`run`；失败时步骤摘要固定三行：结论、命令、摘录；产物三件套：`retention-days`／`if-no-files-found: error`／`overwrite: true`。
 
 ## 附录 C 盲区清单
 各仓同名 `tools/blindspots.json`。三类键 `excluded`／`deferred`／`open_questions`。每条 `path`／`why`／`limit`。三类不许空、路径必须真存在、缺字段就挂，接本地与 CI。`path` 可指目录，不许指仓根；指目录时 `limit` 必须写清这一整片剩下什么。
