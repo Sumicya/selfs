@@ -4,7 +4,7 @@
 
 ## 使用
 
-每个工程任务先取生效提交（定义见 GLOBAL.md「2 现在」），命令：`gh api 'repos/Sumicya/selfs/pulls?state=open&per_page=10'`，无 open 规范 PR 时用 `git ls-remote https://github.com/Sumicya/selfs refs/heads/main`；读该提交的 [GLOBAL.md](GLOBAL.md) 全文，按附录 A 给读证（§4），再读项目 `README.md` 与核对相关实现。该问的时机见 [GLOBAL.md](GLOBAL.md)「7 问」，已明确要求直接执行；事实标三类（观测／推断／未知）。
+每个工程任务先取生效提交（定义见 GLOBAL.md「2 现在」），命令：`gh api 'repos/Sumicya/selfs/pulls?state=open&per_page=10'`，无 open 规范 PR 时取所有 heads 里提交时刻最新的那一个（不退回 `main`）；读该提交的 [GLOBAL.md](GLOBAL.md) 全文，按附录 A 给读证（§4），再读项目 `README.md` 与核对相关实现。该问的时机见 [GLOBAL.md](GLOBAL.md)「7 问」，已明确要求直接执行；事实标三类（观测／推断／不知道）。
 
 ```text
 读 Sumicya/selfs 生效提交 <ref> <sha> 的 GLOBAL.md 全文，按附录 A 给读证（§4）和当前项目 README.md；本轮任务：……
