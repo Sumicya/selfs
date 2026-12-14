@@ -1,3 +1,17 @@
+## 2026-12-14 · 手机文件只写 Download
+
+- **事故**：原话「清理条目有没有 总有会话喜欢把文件写termux家目录下面 能不能要求写download下面」。§15 只写默认 Download，没有禁 `~/`。会话用法写成 `python3 ~/…`、`-o ~/…`。
+- **改法（§15，19 条不改号）**：路径写全。手机上用户要碰的文件只写 `/storage/emulated/0/Download`，禁 `~/`、禁 Termux 家目录。不新开专条。§11 清旧、附录 B 清理 job 不动。
+- **验收**：
+  ```sh
+  grep -c '禁 Termux 家目录' GLOBAL.md              # 须 1
+  grep -c '/storage/emulated/0/Download' GLOBAL.md  # 须 1
+  grep -c '默认 `/storage/emulated/0/Download`' GLOBAL.md  # 须 0
+  grep -c '^- \*\*' GLOBAL.md                      # 须 19
+  wc -c GLOBAL.md                                  # 改前 11712，改后 11773
+  ```
+- **删了会怎样**：用法继续指向 `~/`，文件进 Termux 家目录。
+
 ## 2026-12-13 · 图链不算内联
 
 - **事故**：原话「图没有内联 要不要改规范」。§15 已写不内联＝没有、像素须 github.com，会话用 Markdown 图链和「已在上方」充内联，当面没有像素。
