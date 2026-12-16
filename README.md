@@ -1,25 +1,27 @@
 # Sumicya 规范
 
-以**第一性原理、苏格拉底式提问、辩证法、简单性、先进性**与 ponytail ultra 指导项目工作。[GLOBAL.md](GLOBAL.md) 是唯一对外规范入口，以 selfs 生效提交为准（定义见其「2 现在」；引用附提交 SHA 与链接），[CHANGELOG.md](CHANGELOG.md) 按日期记录变更；默认分支落后于最新规范提交时当轮报事实。本仓文档不带版本号。
+本仓库维护项目工作的唯一全局规范。规范正文见 [GLOBAL.md](GLOBAL.md)，变更与历史见 [CHANGELOG.md](CHANGELOG.md)。以 selfs 生效提交为准：有 open 规范 PR 时取其 head；否则取所有 heads 中提交时间最新的分支，不退回 main。每轮引用规范时附完整提交 SHA 和文件链接。默认分支落后于生效提交时，报告实际状态，不用默认分支冒充最新版。
 
 ## 使用
 
-每个工程任务先取生效提交（定义见 GLOBAL.md「2 现在」），命令：`gh api 'repos/Sumicya/selfs/pulls?state=open&per_page=10'`，无 open 规范 PR 时取所有 heads 里提交时刻最新的那一个（不退回 `main`）；读该提交的 [GLOBAL.md](GLOBAL.md) 全文，按附录 A 给读证（§4），再读项目 `README.md` 与核对相关实现。该问的时机见 [GLOBAL.md](GLOBAL.md)「7 问」，已明确要求直接执行；事实标三类（观测／推断／不知道）。
+每个工程任务先确定 selfs 生效提交，读取该提交的 GLOBAL.md 全文，再读取目标项目 README.md 和相关实现。按 GLOBAL.md 的「真实性与权威」「问题分析与证据」「提问与执行」执行；事实标为观测、推断或不知道。无法读取远端时如实说明，不得假称已读最新。
 
 ```text
-读 Sumicya/selfs 生效提交 <ref> <sha> 的 GLOBAL.md 全文，按附录 A 给读证（§4）和当前项目 README.md；本轮任务：……
+读 Sumicya/selfs 生效提交 <ref> <sha> 的 GLOBAL.md 全文，按附录 A 给读证（路径、提交 SHA、字节、首中尾行、采样时刻）；再读当前项目 README.md 和相关实现。本轮任务：……
 ```
 
-项目事实与必要限制写在项目 `README.md`，末行留规范指针；任何仓库禁留 `AGENTS.md`。README 不复制全局规则，不写版本号或同步戳，不登记会话脚本或假引擎替身（见「10 放哪」）。发现本仓条目与规范冲突，当轮改本仓条目并报主人。无法读取远端时如实说明，不假称已读最新。
+项目事实与必要限制写入项目 README.md，末行保留规范指针；任何仓库不得留 AGENTS.md。README 不复制全局规则，不写版本号或同步戳，不登记会话脚本或假引擎替身。发现项目条目与规范冲突，当轮修正并报告。无法读取远端时如实说明。
 
 ## 修改
 
-修改规范时清除相反表述与死引用，更新变更记录，核对本仓 `README.md`、[GLOBAL.md](GLOBAL.md)、[CHANGELOG.md](CHANGELOG.md) 口径一致。本轮改动提交并推送到会话分支，收尾按 [GLOBAL.md](GLOBAL.md)「19 自检」五条全跑，缺一按未完成。合并与发布见 [GLOBAL.md](GLOBAL.md)「14 对外」。
+修改规范时，先清除相反表述与死引用，再同步 GLOBAL.md、README.md、CHANGELOG.md。变更记录必须包含事故或需求、变更内容与归属章节、验收命令及预期结果；删除规则时补充旧条款映射和删除影响。历史记录只追加，不删除或改写。
 
-历史记录不作为现行规则例外。本仓不维护各项目的实时状态表，也不设规范检查 CI；核对由 agent 在会话中按一条命令完成。
+本轮改动提交并推送到会话分支；收尾按 GLOBAL.md「最终验收」逐项核验。合并、发布、部署和其他对外动作按 GLOBAL.md「外部动作与权限」执行。用户明确授权的跨仓库重构任务，可在验收通过后快进整合到对应 main；授权不包含删除分支、发版、部署或新增工作流。
+
+本仓不维护各项目实时状态表，也不设置规范检查 CI；规范核对由 agent 在会话中完成。
 
 ## 许可证
 
-本仓采用 GNU General Public License v3.0（GPL-3.0），全文见 [LICENSE](LICENSE)。引用、转载或改写本规范条文须遵守该许可；各项目仓库保留自己的 LICENSE。GPL-3.0 与 OFL-1.1 执行要求见 [GLOBAL.md](GLOBAL.md) 附录 D。
+本仓采用 GNU General Public License v3.0（GPL-3.0），全文见 [LICENSE](LICENSE)。引用、转载或改写规范条文须遵守该许可；各项目仓库保留自己的 LICENSE。GPL-3.0 与 OFL-1.1 执行要求见 GLOBAL.md 附录 D。
 
-规范指针：[GLOBAL.md](GLOBAL.md)「2 现在」
+规范指针：[GLOBAL.md](GLOBAL.md)「真实性与权威」
