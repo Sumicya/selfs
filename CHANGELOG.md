@@ -1,3 +1,19 @@
+## 2026-12-17 · 五段版本号末段统一为 CI run_number
+
+- **触发事故**：Gself CI 已运行到 186，APK 却使用 `26.12.17.4.7`。原 §6 将第五段定义为历史产物序号、将 VERSION_CODE 定义为 run_number，造成同一构建出现两个不同的“总序号”；用户明确要求版本名为 `26.12.17.4.186`。
+- **四问**：顶尖实践应避免同一构建存在两套互不相同的总序号，并保留内容去重与 Android 单调安装编号；原始材料为 Gself `tools/version.py`、`.github/workflows/build.yml`、历史 Actions run/artifacts 与本文件 §6；方法是第四段继续按去版本号内容判定，第五段直接绑定 `github.run_number`，同时令 `VERSION_CODE` 等于该值；外部判据是 APK 内的 `versionName` 最后一段与 `versionCode` 均等于对应 workflow run 的 `run_number`。
+- **改法（GLOBAL.md §6；README「修改」）**：明确第四段当日号由去版本号内容决定；第五段总序号固定等于本次 GitHub Actions `github.run_number`；`VERSION_CODE` 必须与第五段相同。禁止从历史产物名推导第五段、手工刷号或回填失败运行留下的空档。同一 workflow run 重跑沿用同一编号并覆盖同名产物。
+- **旧规则映射**：§6「总序号取最新产物名中的总序号加一」→「第五段取 `github.run_number`」；原「VERSION_CODE 独立于五段名」→「VERSION_CODE 与第五段绑定」。第四段内容号规则保留。
+- **验收命令与预期**：
+  ```sh
+  grep -F '第五段总序号固定等于本次 GitHub Actions 工作流的 `github.run_number`' GLOBAL.md
+  grep -F '第五段总序号与 `VERSION_CODE` 必须同为 `github.run_number`' GLOBAL.md
+  grep -F '第五段与 VERSION_CODE 同为 GitHub Actions' README.md
+  ```
+  三条各命中一次；项目 CI 另须断言 `VERSION_NAME` 第五段和 `VERSION_CODE` 同为 `RUN_NUMBER`。
+- **影响**：版本名可直接读出 CI 构建序号，例如 run 186 生成 `26.12.17.4.186`；失败运行会留下编号空档，但不会造成重复编号或人工重排。历史 APK 名称和历史记录不改写。
+- **提示词**：提示词未变。
+
 ## 2026-12-16 · 跨仓库重构授权与合并边界
 
 - **需求**：主人明确要求先全面重构，再合并；此前 §1「别的仓库只读不改」与跨仓库接管授权冲突，§7 也未说明该任务授权是否覆盖验收后的 main 整合。
