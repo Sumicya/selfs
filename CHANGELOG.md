@@ -1,3 +1,27 @@
+## 2026-12-19 · 工作分支必须进 main；产物统一 5 天；跨仓复用；apk 仓只存分片
+
+- **需求**：主人原话「分支必须快进至main 比如selfblox我不想改我在main上的本地脚本」「main一会又这个arena那个arena很麻烦的」「6 统一5d」「草案4 第一句违反简单性 直接扩大到能复用的就复用」「apk仓不能有任何别的东西」。原 §7 把快进 main 设为逐次审批，会话把工作留在 arena 分支，用户入口（如 Selfblox raw main 加载命令）拿不到新内容；原 §6 预览 3 天档位未定义，各仓实际全为 5 天；原附录 C「各仓使用同名」把适用范围写成逐仓枚举；apk 仓被 §8 与附录 D 要求补 README、LICENSE，与其只存分片的用途冲突。
+- **四问**：顶尖实践是主干即交付、单一入口不随分支漂移；原始材料为 GLOBAL.md §3/§6/§7/附录 B–D、Selfblox README 的 raw main 加载命令、各仓 Actions 产物 retention、apk 仓树与历史；方法是把进 main 设为常设动作并给出平台禁直推时的 PR 当轮合并路径，保留期单值化，复用原则提到 §3 并删掉附录 C 的范围枚举；外部判据为 `git merge-base --is-ancestor <工作分支头> origin/main` 退出 0、无 open PR、各仓 artifact retention 均为 5 天。
+- **改法（GLOBAL.md §3、§6、§7、附录 B、附录 C、附录 D；README「修改」）**：§7 新增「工作分支必须进 main」：入口一律指向 main，验收通过后当轮 `git push origin HEAD:main`，平台禁直推时开 PR 并当轮 `gh pr merge <号> --merge`，main 有新提交先在工作分支 `git merge origin/main` 再验收，不 rebase、不强推，常设授权；禁止清单删去「开/合 PR」。§6 与附录 B 产物统一 `retention-days: 5`。§3 改为「能复用就复用，跨仓同职责的工具、清单格式与检查一并复用」；附录 C 首句改为「扫描盲区落 tools/blindspots.json，格式与校验跨仓复用」，适用范围由 §5「扫描」触发，不再逐仓枚举。附录 D 写明 Sumicya/apk 只存 APK 分片，本附录与 §8 的 README、CHANGELOG 要求不适用。README 同步。
+- **旧规则映射**：§7「用户明确批准快进 main 时，使用 git push origin HEAD:main；不切分支、不走 PR」→ §7「工作分支必须进 main」（逐次批准改常设；平台禁直推时允许 PR 当轮合并）；§7 禁止清单「开/合 PR」→ 删除，PR 仅作进 main 的平台路径；§6「预览保留不超过 3 天；母版不超过 5 天」→「产物统一保留 5 天」；附录 C「各仓使用同名」→「扫描盲区落 tools/blindspots.json，格式与校验跨仓复用」；README「用户明确授权的跨仓库重构任务，可在验收通过后快进整合到对应 main」→ 由「当轮进 main」覆盖。§7 六仓重构授权原文保留。
+- **删除影响**：预览档位删除后不再有 3 天档，原本就无仓使用；PR 不再一律禁止，但不得留 open PR。
+- **验收命令与预期**：
+  ```sh
+  grep -c '工作分支必须进 main' GLOBAL.md                 # 须 1
+  grep -c 'merge-base --is-ancestor' GLOBAL.md           # 须 1
+  grep -c '用户明确批准快进 main' GLOBAL.md              # 须 0
+  grep -c '开/合 PR' GLOBAL.md                           # 须 0
+  grep -c '预览保留不超过 3 天' GLOBAL.md                # 须 0
+  grep -o 'retention-days: 5' GLOBAL.md | wc -l          # 须 2
+  grep -c '各仓使用同名' GLOBAL.md                       # 须 0
+  grep -c '跨仓同职责的工具' GLOBAL.md                   # 须 1
+  grep -c 'Sumicya/apk 只存 APK 分片' GLOBAL.md          # 须 1
+  grep -c '当轮进 main' README.md                        # 须 1
+  gh pr list -R Sumicya/selfs --state open               # 须为空
+  ```
+- **影响**：会话交付即进 main，用户本地脚本与 raw main 入口不再随 arena 分支改动；Selffont 失败日志产物须由 2 天改为 5 天；三仓各写一套的 cleanup.py、deadcode.py 按 §3 属待复用项；apk 仓不再被要求补文档或许可。
+- **提示词**：提示词未变。
+
 ## 2026-12-17 · 五段版本号末段统一为 CI run_number
 
 - **触发事故**：Gself CI 已运行到 186，APK 却使用 `26.12.17.4.7`。原 §6 将第五段定义为历史产物序号、将 VERSION_CODE 定义为 run_number，造成同一构建出现两个不同的“总序号”；用户明确要求版本名为 `26.12.17.4.186`。
