@@ -1,6 +1,6 @@
 # Sumicya 规范
 
-本仓库维护项目工作的唯一全局规范。规范正文见 [GLOBAL.md](GLOBAL.md)，变更与历史见 [CHANGELOG.md](CHANGELOG.md)。以 selfs 生效提交为准：有 open 规范 PR 时取其 head；否则取所有 heads 中提交时间最新的分支，不退回 main。每轮引用规范时附完整提交 SHA 和文件链接。默认分支落后于生效提交时，报告实际状态，不用默认分支冒充最新版。
+本仓库维护项目工作的唯一全局规范。规范正文见 [GLOBAL.md](GLOBAL.md)，变更与历史见 [CHANGELOG.md](CHANGELOG.md)。以 selfs 生效提交为准：取所有 heads 中提交时间最新的分支，不退回 main。每轮引用规范时附完整提交 SHA 和文件链接。默认分支落后于生效提交时，报告实际状态，不用默认分支冒充最新版。
 
 ## 使用
 
@@ -16,7 +16,7 @@
 
 修改规范时，先清除相反表述与死引用，再同步 GLOBAL.md、README.md、CHANGELOG.md。变更记录必须包含事故或需求、变更内容与归属章节、验收命令及预期结果；删除规则时补充旧条款映射和删除影响。历史记录只追加，不删除或改写。
 
-版本命名统一按 GLOBAL.md §6：第四段是去版本号内容的当日号，第五段与 VERSION_CODE 同为 GitHub Actions `run_number`；产物统一保留 5 天；项目脚本、工作流和产物元数据必须一致。本轮改动提交到工作分支，验收通过后当轮进 main（GLOBAL.md §7），用户入口一律指向 main；收尾按 GLOBAL.md「最终验收」逐项核验。发布、部署和其他对外动作按 GLOBAL.md「外部动作与权限」执行。
+版本命名统一按 GLOBAL.md §6：第四段是去版本号内容的当日号，第五段与 VERSION_CODE 同为 GitHub Actions `run_number`；产物统一保留 5 天；项目脚本、工作流和产物元数据必须一致。本轮改动提交到工作分支，验收通过后快进到 main（GLOBAL.md §7），用户入口一律指向 main；收尾按 GLOBAL.md「最终验收」逐项核验。发布、部署和其他对外动作按 GLOBAL.md「外部动作与权限」执行。
 
 本仓不维护各项目实时状态表，也不设置规范检查 CI；规范核对由 agent 在会话中完成。
 
