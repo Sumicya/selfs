@@ -10,7 +10,7 @@
 读 Sumicya/selfs 生效提交 <ref> <sha> 的 GLOBAL.md 全文，按 §2 给读证（路径、提交 SHA、字节、首中尾行、采样时刻）；再读当前项目 README.md 和相关实现。本轮任务：……
 ```
 
-项目事实与必要限制写入项目 README.md，末行保留规范指针；任何仓库不得留 AGENTS.md。README 不复制全局规则，不写版本号或同步戳，不登记会话脚本或假引擎替身。发现项目条目与规范冲突，当轮修正并报告。无法读取远端时如实说明。
+项目事实与必要限制写入项目 README.md，末行为规范指针 https://github.com/Sumicya/selfs/blob/main/GLOBAL.md，不钉 SHA；任何仓库不得留 AGENTS.md。README 不复制全局规则，不写版本号或同步戳，不登记会话脚本或假引擎替身。发现项目条目与规范冲突，当轮修正并报告。无法读取远端时如实说明。
 
 ## 修改
 
