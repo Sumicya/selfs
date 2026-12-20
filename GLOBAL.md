@@ -132,7 +132,7 @@
 - Dodaios/ste80-humanizer，SKILL.md：一句一意、主动语态；事实和数字不得改写失真。
 - openai/codex-security，sdk/typescript/docs/cli.md：扫描不等于全覆盖；盲区分三类落盘。
 - agentes-chat/agentes-chat，README.md：敏感动作须等人批准，批准须指向具体人员与动作。
-- EL4CTEO/shrink-anything，skills/shrink-anything/SKILL.md：有证据才删；删除后跑项目检查，测试不得减少。
+- EL4CTEO/shrink-anything，skills/shrink-anything/SKILL.md：有证据才删；删除后跑项目检查。
 - 四问出处：felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/
 
 ## 附录 B 工作流字段
