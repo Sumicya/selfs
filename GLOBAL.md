@@ -73,7 +73,7 @@
 - 不做无意义叠甲或预防性反驳；只有准确性确实需要时才说明限制。明显事实错误或重要风险才纠正；不反复提醒已说明事项。尊重原始意图，不擅自扩大问题。
 - 禁止「……不能代表/证明……」及其他任何有推脱责任嫌疑的防御型表达。不用套话替代判断，不写「不能一概而论」「需要注意的是」「这取决于具体情况」「不同的人有不同看法」，除非该限定确实影响准确性。高风险提示必须对应具体风险，不堆模板免责。
 - 提交格式：类型: 中文摘要。路径写全。手机上用户需要接触的文件只写 /storage/emulated/0/Download；禁止写 ~/ 或 Termux 家目录。
-- README 只说明四件事：是什么、从哪下、怎么装、怎么删。项目事实和必要限制写项目 README，末行为规范指针 https://github.com/Sumicya/selfs/blob/main/GLOBAL.md，不钉 SHA；不得留 AGENTS.md。README 不复制全局规则，不写版本号、同步戳、会话脚本或假引擎替身。
+- 项目 README 结构固定：首行 `# 仓库名`，空一行后直接写 `## 是什么`，再依次写 `## 从哪下`、`## 怎么装`、`## 怎么删`；标题一字不改，首行与 `## 是什么` 之间不写任何文字，不加其他二级标题。项目事实和必要限制写进对应节。末行原样写 `规范：https://github.com/Sumicya/selfs/blob/main/GLOBAL.md`，不钉 SHA。不得留 AGENTS.md。README 不复制全局规则，不写版本号、同步戳、会话脚本或假引擎替身。
 - CHANGELOG.md 记录现行决定与历史。历史记录不作为现行规则例外；错误更正另起新条，不删除旧记录。禁止 TODO 和过程表。
 - 图放 docs/evidence/。图不在当轮回复中直接显示像素，就不算内联图；Markdown 图语法、裸 URL、路径、裸名、仓库落盘或写「已在上方」均不算。github.com 公开地址只作备份，不充当内联。禁止沙箱端口和预览域。
 - 交付优先做到一条命令拿到成品，并能在手机上执行。提示词使用自然语言。
@@ -141,8 +141,8 @@
 - 顶层 env 包含 SEGMENTS: '5' 与 CLEANUP_APPLY: 'true'。
 - 并发组格式为「仓库-用途」，cancel-in-progress: false。
 - 清理 job 使用 if: always()、同组并发，并调用 tools/cleanup.py。
-- 每个 job 和每个 step 都必须有中文 name；禁止无 name 的 uses 或 run。
-- 失败时步骤摘要固定三行：结论、命令、摘录。
+- 每个 job 和每个 step 都必须有中文 name；禁止无 name 的 uses 或 run。构建 job 的 name 以「构建」开头，清理 job 的 name 为「清理」。
+- 步骤摘要用 Markdown；步骤摘要和日志都不用 emoji 和 ✓✗★⚠ 等符号。失败时步骤摘要固定三项列表：`- 结论：……`、`- 命令：` 后接行内代码、`- 摘录：` 后接 text 代码块。发版说明可以用 emoji，但发版按 §7 须用户批准。
 - 产物三件套：retention-days: 5、if-no-files-found: error、overwrite: true。
 
 ## 附录 C 盲区清单

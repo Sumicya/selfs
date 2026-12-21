@@ -1,3 +1,20 @@
+## 2026-12-21 · README 固定结构与末行；工作流 job 名、步骤摘要 Markdown 化、禁 emoji
+
+- **需求**：主人原话「md不统一我不想再说 有的*是什么*前面还有话有的就没有 ci我猜也同理 我不想在ci结果里看到emoji 能用md就用md 但发版可以用emoji 但我没有允许发版」。实测（2026-12-21 +08:00）：README 标题 Gself「是什么/从哪下/装/删」、Qself「是什么/下载/安装/卸载」、Selffont 无「是什么」且首行后有正文、Selfblox「是什么」前有一行正文；末行四仓四种写法，Selffont 链接文字含句号。工作流构建 job 名为「构建」「出包」「构建母版字体模块」，清理 job 名为「清理」「清理过期产物」；失败摘要三行纯文本在 Markdown 中渲染为一段；Qself、Selffont 的 tools/ 日志输出含 ✓✗。
+- **四问**：顶尖实践是固定模板、逐字可检；原始材料为 GLOBAL.md §8 第 6 款、附录 B、README.md 第 13 行与四仓 README、build.yml、tools/；方法是改写现有条款，README.md 第 13 行改为引用 §8，不复制；判据为下列 grep。
+- **改法**：§8 第 6 款改为 README 固定结构：首行 `# 仓库名`、紧接 `## 是什么`，依次 `## 从哪下`、`## 怎么装`、`## 怎么删`，标题一字不改，不加其他二级标题，末行原样 `规范：https://github.com/Sumicya/selfs/blob/main/GLOBAL.md`。附录 B 第 5 款补构建 job 名以「构建」开头、清理 job 名为「清理」；第 6 款改为步骤摘要用 Markdown、摘要和日志不用 emoji 与 ✓✗★⚠，失败摘要为三项列表，发版说明可用 emoji 但发版按 §7 须批准。README.md 第 13 行改为「项目 README 按 GLOBAL.md §8 的固定结构写。」
+- **旧规则映射**：§8「README 只说明四件事：是什么、从哪下、怎么装、怎么删」→ 固定四个二级标题；「末行为规范指针 …，不钉 SHA」→「末行原样写 `规范：https://github.com/Sumicya/selfs/blob/main/GLOBAL.md`，不钉 SHA」。附录 B「失败时步骤摘要固定三行：结论、命令、摘录」→「固定三项列表」。README.md 第 13 行「项目事实与必要限制写入项目 README.md，末行为规范指针……不登记会话脚本或假引擎替身」→ 由 §8 覆盖，不复制。
+- **验收**：
+  grep -c '项目 README 结构固定' GLOBAL.md                 # 须 1
+  grep -c '规范：https://github.com/Sumicya/selfs/blob/main/GLOBAL.md' GLOBAL.md   # 须 1
+  grep -c 'README 只说明四件事' GLOBAL.md                  # 须 0
+  grep -c '固定三行' GLOBAL.md                             # 须 0
+  grep -c '不用 emoji' GLOBAL.md                           # 须 1
+  grep -c '清理 job 的 name 为「清理」' GLOBAL.md          # 须 1
+  grep -c '末行为规范指针' GLOBAL.md README.md             # 各须 0
+  grep -c '按 GLOBAL.md §8 的固定结构写' README.md         # 须 1
+- **提示词**：提示词未变。
+
 ## 2026-12-20 · 更正上条：附录 A 残留「测试不得减少」
 
 - **需求**：上条验收 grep -c '测试不得减少' GLOBAL.md 得 1，残留在附录 A shrink-anything 摘要，与 §5 新款相反。
