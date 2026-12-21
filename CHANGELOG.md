@@ -1,3 +1,20 @@
+## 2026-12-21 · 给用户的命令一律 gh api；README 限 30 行；读证一行、SHA 不变不重读；selfs README 删去与 GLOBAL 重复的段落
+
+- **需求**：主人原话「那群都不给ghapi都是自仓的命令 不知道何意味的」「readme又臭又长谁看我问你 规范也是 还要每轮取」。本轮 Gself、Qself、Selffont 会话收尾给的是 git push origin <分支>:main，要本地仓库；四仓 README 54–117 行；读证每轮两次、含首中尾行与采样时刻。
+- **四问**：顶尖实践是交付命令零前置、文档按读者最短路径写；原始材料为 GLOBAL.md §1/§2/§7/§8/§11 与 selfs README；方法是改写与删除；判据为下列 grep 与 wc。
+- **改法**：§1 第 4 款「每轮开始与结束核对 SHA 与字节」改为每轮开始查一次 SHA，相同不重读；§2 第 6 款读证改为一行（路径、SHA、字节）；§11 第 1 项同步；§7 第 4 款快进命令改为 gh api PATCH；§8 末款补给用户的命令只给任意目录可跑的 gh api 或下载命令并附一句作用；§8 README 款补全文不超过 30 行、功能表参数表设计说明排错不进 README。selfs README 只留规范与变更链接、提示词块、许可证。
+- **旧规则映射**：§1「每轮开始与结束，核对……提交 SHA 与字节数」→「每轮开始查一次……SHA」。§2「首中尾行和采样时刻」「读到哪里报到哪里」「SHA 变化时先查中间提交」→ 删除，读证一行。§11「采样时刻」→ 删除。§7「git push origin HEAD:main」→ gh api PATCH 一行。§8「项目事实和必要限制写进对应节」→ 30 行上限与不进 README 的四类。selfs README 第 3 行生效提交定义 → §1；第 7 行使用说明 → §1/§2/§4；第 13 行 → §8；第 17 行修改说明 → §10；第 19 行版本与快进 → §6/§7；第 21 行「本仓不维护各项目实时状态表，也不设置规范检查 CI」→ 删除，无规则含义；末行规范指针 → 删除，本仓即规范。
+- **验收**：
+  grep -c 'SHA；与本会话上次读的相同就不重读' GLOBAL.md   # 须 1
+  grep -c '首中尾行' GLOBAL.md README.md                    # 各须 0
+  grep -c '采样时刻（+08:00）' GLOBAL.md                    # 须 1（§2 数字款保留）
+  grep -c 'git push origin HEAD:main' GLOBAL.md README.md   # 各须 0
+  grep -c 'refs/heads/main -f sha=<完整 SHA> -F force=false' GLOBAL.md   # 须 1
+  grep -c '全文不超过 30 行' GLOBAL.md                      # 须 1
+  grep -c '^```text$' README.md                             # 须 1
+- **提示词**：新块如下。
+  读 Sumicya/selfs 生效提交 <ref> <sha> 的 GLOBAL.md 全文，按 §2 给一行读证（路径、提交 SHA、字节）；再读当前项目 README.md 和相关实现。本轮任务：……
+
 ## 2026-12-21 · 恢复检讨只给 Arena 会话写；删过期六仓授权与重复等待条；写明当日号算法；清死引用；apk 例外
 
 - **需求**：主人转来审查会话对 8d5f38d 的 8 点意见，对 8 条草案回复「同意」。
